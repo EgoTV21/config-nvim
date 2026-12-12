@@ -74,5 +74,12 @@ require("lazy").setup({
 		config = true
 		-- use opts = {} for passing setup options
     	-- this is equivalent to setup({}) function
+	},
+	{
+		'nvim-mini/mini.nvim',
+ 	 	version = false,
+		config = function()
+    	require('mini.starter').setup()
+  	end,
 	}
 })
