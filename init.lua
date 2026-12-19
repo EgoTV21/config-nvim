@@ -80,6 +80,26 @@ require("lazy").setup({
  	 	version = false,
 		config = function()
     	require('mini.starter').setup()
-  	end,
+  		end,
+	},
+	{
+		"nvim-treesitter/nvim-treesitter",
+  		branch = "master",
+  		build = ":TSUpdate",
+  		config = function()
+    	require("nvim-treesitter.configs").setup({
+
+      	ensure_installed = {
+        "c", "cpp", "rust", "lua", "vim", "vimdoc",
+        "python", "bash", "asm"
+    	},
+
+      	highlight = {
+        enable = true,
+
+        additional_vim_regex_highlighting = false,
+      	},
+    })
+  		end,
 	}
 })

@@ -16,3 +16,5 @@
 - everforest (тема)
 - vim-fugitive (Git)
 - nvim-autopairs (автозакрытие скобок)
+- mini.nvim (mini.starter — стартовый экран)
+- nvim-treesitter (продвинутая подсветка синтаксиса)
