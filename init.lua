@@ -21,7 +21,7 @@ vim.keymap.set("n", "<S-Tab>", ":wincmd r<CR>")
 --
 --plugins
 -- Bootstrap lazy.nvim
-local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
+lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
 if not (vim.uv or vim.loop).fs_stat(lazypath) then
   local lazyrepo = "https://github.com/folke/lazy.nvim.git"
   local out = vim.fn.system({ "git", "clone", "--filter=blob:none", "--branch=stable", lazyrepo, lazypath })
@@ -79,7 +79,14 @@ require("lazy").setup({
 		'nvim-mini/mini.nvim',
  	 	version = false,
 		config = function()
-    	require('mini.starter').setup()
+    	require('mini.starter').setup({
+			items = {
+			    require('mini.starter').sections.recent_files(3, true, true),
+				require('mini.starter').sections.telescope(),
+    			require('mini.starter').sections.builtin_actions(),
+  			},
+		})
+		require('mini.comment').setup()
   		end,
 	},
 	{
@@ -101,5 +108,12 @@ require("lazy").setup({
       	},
     })
   		end,
+	},
+	{
+  		"preservim/nerdtree",
+  		cmd = { "NERDTree", "NERDTreeToggle", "NERDTreeFind" },
+  		keys = {
+    		{ "<leader>e", "<cmd>NERDTreeToggle<CR>", desc = "NERDTree" },
+  		},
 	}
 })
